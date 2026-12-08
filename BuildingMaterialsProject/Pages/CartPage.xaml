@@ -1,0 +1,36 @@
+﻿<Page x:Class="BuildingMaterialsProject.Pages.CartPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:BuildingMaterialsProject.Pages"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="CartPage">
+
+    <Grid Background="White" Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <ListView Grid.Row="0" x:Name="lv">
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <StackPanel Orientation="Horizontal" Margin="5">
+                        <TextBlock Width="200" Text="{Binding ProductName}"/>
+                        <TextBlock Width="80" Text="{Binding quantity, StringFormat=Кол-во: {0}}"/>
+                        <TextBlock Text="{Binding Sum, StringFormat={}{0:N2} ₽}"/>
+                    </StackPanel>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10">
+            <TextBlock x:Name="tbTotal" FontWeight="Bold" FontSize="18" VerticalAlignment="Center"/>
+            <Button Content="Оформить"  x:Name="btnCheckout" Click="btnCheckout_Click"/>
+            <Button Content="Назад" Background="#aaa" x:Name="btnBack" Click="btnBack_Click"/>
+        </StackPanel>
+
+    </Grid>
+</Page>
